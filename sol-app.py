@@ -1,6 +1,6 @@
 from flask import Flask, render_template, request, jsonify
 from flask_sqlalchemy import SQLAlchemy
-from datetime import datetime
+from datetime import datetime, timezone
 
 # Initialize the Flask application
 app = Flask(__name__)
@@ -17,7 +17,7 @@ class Villain(db.Model):
 	url = db.Column(db.String(250), nullable=False)
 	date_added = db.Column(db.DateTime,
 	                       nullable=False,
-	                       default=datetime.utcnow)
+	                       default=lambda: datetime.now(timezone.utc))
 
 	def __repr__(self):
 		return "<Villain " + self.name + ">"
